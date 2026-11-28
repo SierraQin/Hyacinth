@@ -116,7 +116,7 @@ page {
 }
 
 .dockLabel {
-  margin-top: 6rpx;
+  margin-top: 16rpx;
   font-size: 20rpx;
   line-height: 1;
   letter-spacing: 0.5rpx;

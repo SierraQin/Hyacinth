@@ -52,7 +52,6 @@ function clampOffset(t, size, viewport) {
 Page({
   data: {
     navBackIcon: localData.navBackIconB64,
-    dockIcons: localData.iconB64,
     cc0Logo: localData.cc0LogoB64,
     aboutPoints: ABOUT_POINTS,
     repoText: REPO_TEXT,

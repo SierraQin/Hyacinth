@@ -26,19 +26,19 @@
 
 <view class="dock">
   <view class="dockItem" hover-class="dockItemHover" hover-stay-time="80" data-dw="{{defaultW}}" data-dtx="{{defaultTx}}" data-dty="{{defaultTy}}" bindtap="{{g.resetView}}">
-    <image class="dockIcon" src="{{dockIcons[0]}}" mode="aspectFit"></image>
+    <t-icon class="dockIcon" name="zoom-in" size="44rpx" color="#003380"></t-icon>
     <view class="dockLabel">重置缩放</view>
   </view>
   <view class="dockItem dockLine {{menuCurr==1?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="1" bindtap="openMenu">
-    <image class="dockIcon" src="{{dockIcons[1]}}" mode="aspectFit"></image>
+    <t-icon class="dockIcon" name="{{isDev ? 'map-edit' : 'map-checked'}}" size="44rpx" color="#003380"></t-icon>
     <view class="dockLabel">版本切换</view>
   </view>
   <view class="dockItem dockLine {{menuCurr==2?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="2" bindtap="openMenu">
-    <image class="dockIcon" src="{{dockIcons[2]}}" mode="aspectFit"></image>
-    <view class="dockLabel">文件下载</view>
+    <t-icon class="dockIcon" name="file-download" size="44rpx" color="#003380"></t-icon>
+    <view class="dockLabel">PDF下载</view>
   </view>
   <view class="dockItem dockLine {{menuCurr==3?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="3" bindtap="openMenu">
-    <image class="dockIcon" src="{{dockIcons[3]}}" mode="aspectFit"></image>
+    <t-icon class="dockIcon" name="info-circle" size="44rpx" color="#003380"></t-icon>
     <view class="dockLabel">项目说明</view>
   </view>
 </view>
@@ -46,7 +46,7 @@
 <view class="modalWrap" wx:if="{{menuCurr!=0}}" bindtap="closeMenu">
   <view class="panel" catch:tap="noop">
     <view class="panelBar">
-      <view class="panelTitle">{{menuCurr==1?'版本切换':(menuCurr==2?'文件下载':'项目说明')}}</view>
+      <view class="panelTitle">{{menuCurr==1?'版本切换':(menuCurr==2?'PDF下载':'项目说明')}}</view>
       <view class="panelClose" bindtap="closeMenu"></view>
     </view>
 
@@ -85,9 +85,9 @@
           <text class="dlVal">application/pdf</text>
         </view>
       </view>
-      <view class="dlNote">下载完成后会调起微信的文件分享，可直接发送给好友，或保存到文件传输助手。</view>
+      <view class="dlNote">下载完成后会弹出微信的文件分享页面，您可直接发送给好友，或保存到文件传输助手。</view>
       <view class="btnPrimary {{downloadState=='busy'?'btnMuted':''}}" bindtap="downloadPdf">{{downloadState=='busy'?'正在下载...':(allowDownload?'下载 PDF':'配置加载中')}}</view>
-      <view class="linkBtn" bindtap="copyRepo">也可在项目主页获取历史版本</view>
+      <view class="linkBtn" bindtap="copyRepo">您也可在项目主页查看历史版本</view>
     </view>
 
     <scroll-view class="panelScroll" scroll-y wx:if="{{menuCurr==3}}">

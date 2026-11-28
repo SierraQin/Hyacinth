@@ -135,7 +135,7 @@ Page({
     var idx = parseInt(evt.currentTarget.id.slice(5));
 
     switch (idx) {
-      case 0: {
+/*       case 0: {
         if (that.data.compatibility853.isSupported) {
           wx.navigateTo({
             url: that.data.cardUrlList[idx]
@@ -151,7 +151,7 @@ Page({
           });
         }
         return;
-      }
+      } */
       case 4: {
         wx.openEmbeddedMiniProgram({
           appId: 'wxebadf544ddae62cb',

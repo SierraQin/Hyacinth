@@ -1,5 +1,7 @@
 {
   "disableScroll": true,
   "navigationStyle": "custom",
-  "usingComponents": {}
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
 }
