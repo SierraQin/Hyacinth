@@ -2,7 +2,7 @@
 
 <view class="main">
   <view class="block">
-    <t-navbar title="关于..." left-arrow bind:go-back="navBackHandler"></t-navbar>
+    <t-navbar title="关于..." left-arrow bind:go-back="navBackHandler" placeholder="{{true}}"></t-navbar>
   </view>
 
   <view class="x-title">关于</view>

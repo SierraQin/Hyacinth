@@ -11,11 +11,11 @@ const app = getApp();
 Page({
   data: {
     //cardList: [true, true, true, true, true, true, true, true, true],
-    cardList: [true, true, true, true, true, true, false, false, false],
+    cardList: [true, true, false, false, true, true, false, false, false],
     cardBgList: localData.cardBgB64,
     cardTitleList: ["路网配线图", "路网配线图(旧)", "计价路由", "站区查询", "问题反馈", "关于...", "占位", "占位", "占位"],
     cardTextList: [
-      "基于Skyline渲染引擎彻底进行重构，显著降低掉帧卡顿",
+      "基于WXS脚本的折中方案，略微降低掉帧卡顿",
       "旧版小程序，专为PC端及较老版本微信保留",
       "推测ACC计算票价时所选用的最短里程路径",
       "市地铁运营公司下辖各站区机构管界查询",
@@ -37,7 +37,7 @@ Page({
       "tools"
     ],
     cardUrlList: [
-      "/pages/proj853/index",
+      "/pages/proj853/v3/index",
       "/pages/proj853/legacy/index",
       "/pages/farecalc/index",
       "/pages/orgchart/index",

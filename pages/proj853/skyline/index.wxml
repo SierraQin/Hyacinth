@@ -1,4 +1,4 @@
-<!-- pages/proj853/index.wxml -->
+<!-- pages/proj853/skyline/index.wxml -->
 
 <view class="fullScreen">
   <double-tap-gesture-handler onGestureEvent="">

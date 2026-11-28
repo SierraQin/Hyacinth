@@ -9,8 +9,9 @@
     "pages/index/index",
     "pages/about/index",
     "pages/orgchart/index",
-    "pages/proj853/index",
+    "pages/proj853/skyline/index",
     "pages/proj853/legacy/index",
+    "pages/proj853/v3/index",
     "pages/farecalc/index",
     "pages/farecalc/pro/index"
   ],

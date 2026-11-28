@@ -56,8 +56,9 @@ Page({
     libList: [{
       name: "SierraQin/北京市轨道交通线路配置图",
       usedBy: [
-        "pages/proj853/index",
+        "pages/proj853/skyline/index",
         "pages/proj853/legacy/index",
+        "pages/proj853/v3/index",
       ],
       license: localData.licenseText.proj853
     }, {

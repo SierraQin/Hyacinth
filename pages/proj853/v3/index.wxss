@@ -1,0 +1,463 @@
+/** pages/proj853/v3/index.wxss **/
+
+page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #d9e1ec;
+  color: #003380;
+}
+
+.viewport {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* 手势期间按位图缩放, 结束后改布局尺寸触发矢量重绘 */
+.svgWrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.svgMain {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.infoArea {
+  position: fixed;
+  right: 20rpx;
+  z-index: 10;
+  color: #003380;
+  pointer-events: none;
+}
+
+.infoLine {
+  text-align: right;
+  font-size: 20rpx;
+  line-height: 1.5;
+  max-width: 240rpx;
+}
+
+.red {
+  color: #cc0000;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.navBack {
+  position: fixed;
+  z-index: 20;
+  left: 30rpx;
+  width: 76rpx;
+  height: 76rpx;
+  border: 3rpx solid #003380;
+  border-radius: 10rpx;
+  background-color: white;
+  box-shadow: 0 4rpx 12rpx rgba(0, 51, 128, 0.10);
+}
+
+#navBackImg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.dock {
+  position: fixed;
+  left: 30rpx;
+  right: 30rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 40;
+  height: 108rpx;
+  display: flex;
+  background-color: white;
+  border: 3rpx solid #003380;
+  border-radius: 10rpx;
+  box-shadow: 0 6rpx 18rpx rgba(0, 51, 128, 0.12);
+  overflow: hidden;
+}
+
+.dockItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #003380;
+}
+
+.dockLine {
+  border-left: 1rpx solid rgba(0, 51, 128, 0.18);
+}
+
+.dockItemOn {
+  background-color: #d9e1ec;
+}
+
+.dockItemHover {
+  background-color: #e8edf4;
+}
+
+.dockIcon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.dockLabel {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  line-height: 1;
+  letter-spacing: 0.5rpx;
+}
+
+.modalWrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+  box-sizing: border-box;
+  background-color: rgba(0, 26, 64, 0.42);
+}
+
+.panel {
+  width: 100%;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  border: 3rpx solid #003380;
+  border-radius: 10rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 20, 50, 0.25);
+  overflow: hidden;
+}
+
+.panelBar {
+  height: 88rpx;
+  padding: 0 20rpx 0 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #003380;
+}
+
+.panelTitle {
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+  letter-spacing: 3rpx;
+}
+
+.panelClose {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.panelClose::before,
+.panelClose::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26rpx;
+  height: 3rpx;
+  background-color: white;
+}
+
+.panelClose::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.panelClose::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.panelBody {
+  padding: 28rpx 30rpx;
+}
+
+.panelNote {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #6685b3;
+  line-height: 1.6;
+}
+
+.verRow {
+  padding: 22rpx 24rpx;
+  margin-bottom: 18rpx;
+  border: 2rpx solid #b9c7da;
+  border-radius: 8rpx;
+}
+
+.verOn {
+  border-color: #003380;
+  background-color: #d9e1ec;
+}
+
+.verHover {
+  background-color: #e8edf4;
+}
+
+.verTop {
+  display: flex;
+  align-items: center;
+}
+
+.verName {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.verTag {
+  margin-left: 12rpx;
+  padding: 2rpx 10rpx;
+  font-size: 18rpx;
+  color: white;
+  background-color: #003380;
+  border-radius: 4rpx;
+}
+
+.verNo {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #1c3f73;
+  font-family: Menlo, Consolas, monospace;
+}
+
+.verDesc {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #6685b3;
+  line-height: 1.6;
+}
+
+.dlBox {
+  padding: 4rpx 22rpx;
+  border: 2rpx solid #b9c7da;
+  border-radius: 8rpx;
+}
+
+.dlRow {
+  display: flex;
+  padding: 14rpx 0;
+  font-size: 22rpx;
+}
+
+.dlKey {
+  width: 110rpx;
+  color: #6685b3;
+}
+
+.dlVal {
+  flex: 1;
+  color: #1c3f73;
+}
+
+.dlNote {
+  margin: 20rpx 2rpx 28rpx;
+  font-size: 21rpx;
+  color: #6685b3;
+  line-height: 1.65;
+}
+
+.btnPrimary {
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  background-color: #003380;
+  color: white;
+  font-size: 28rpx;
+  letter-spacing: 3rpx;
+  border-radius: 6rpx;
+}
+
+.btnMuted {
+  background-color: #6685b3;
+}
+
+.linkBtn {
+  margin-top: 22rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #6685b3;
+  text-decoration: underline;
+}
+
+.panelScroll {
+  height: 52vh;
+  padding: 26rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.aboutTitle {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.aboutSub {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #6685b3;
+}
+
+.aboutPoints {
+  margin-top: 20rpx;
+}
+
+.aboutPoint {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.65;
+  color: #1c3f73;
+  text-align: justify;
+}
+
+.aboutRule {
+  height: 1rpx;
+  margin: 26rpx 0 20rpx;
+  background-color: #b9c7da;
+}
+
+.repoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  border: 2rpx solid #b9c7da;
+  border-radius: 8rpx;
+}
+
+.repoHover {
+  background-color: #e8edf4;
+}
+
+.repoLabel {
+  font-size: 20rpx;
+  color: #6685b3;
+}
+
+.repoUrl {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #1c3f73;
+  font-family: Menlo, Consolas, monospace;
+}
+
+.repoCopy {
+  padding: 8rpx 22rpx;
+  border: 2rpx solid #003380;
+  border-radius: 4rpx;
+  font-size: 20rpx;
+}
+
+.licenseBox {
+  margin-top: 26rpx;
+  text-align: center;
+}
+
+.ccLogo {
+  width: 240rpx;
+  height: 84rpx;
+}
+
+.licenseText {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #6685b3;
+}
+
+.loadingMask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #d9e1ec;
+  color: #003380;
+}
+
+.loadingDots {
+  display: flex;
+}
+
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin: 0 8rpx;
+  border-radius: 5rpx;
+  background-color: #003380;
+  opacity: 0.2;
+  animation: dotPulse 1.1s infinite ease-in-out;
+}
+
+.dot2 {
+  animation-delay: 0.16s;
+}
+
+.dot3 {
+  animation-delay: 0.32s;
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4rpx);
+  }
+}
+
+.loadingText {
+  margin-top: 22rpx;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+.failTitle {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.failSub {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #6685b3;
+}
+
+.maskBtn {
+  margin-top: 36rpx;
+  width: 320rpx;
+}
+
+.maskAlt {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #6685b3;
+  text-decoration: underline;
+}

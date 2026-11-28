@@ -1,0 +1,339 @@
+// pages/proj853/v3/gesture.wxs
+
+// 手势在视图层完成, 结束时把缩放倍数写回布局尺寸
+
+var st = {
+  ready: false,
+  epoch: -1,
+
+  basePx: 1,
+  minZoom: 5,
+  maxZoom: 400,
+  vw: 0,
+  vh: 0,
+
+  imgW: 1,
+  viewTx: 0,
+  viewTy: 0,
+
+  // 0 空闲, 1 单指拖动, 2 双指缩放
+  mode: 0,
+  moved: false,
+  dirty: false,
+
+  lastX: 0,
+  lastY: 0,
+  startX: 0,
+  startY: 0,
+
+  startSize: 1,
+  startT0: 0,
+  startT1: 0,
+  startZoom: 1,
+  startDist: 1,
+  startFocalX: 0,
+  startFocalY: 0,
+
+  lastTapTime: 0,
+  lastTapX: 0,
+  lastTapY: 0,
+
+  transitioning: false,
+  resetSize: 0,
+  resetTx: 0,
+  resetTy: 0,
+  resetTimer: null,
+  resetOwner: null
+};
+
+function num(v, d) {
+  var n = parseFloat(v);
+  if (isNaN(n)) return d;
+  return n;
+}
+
+function sync(ds) {
+  st.epoch = num(ds.epoch, 0);
+  st.basePx = Math.max(1, num(ds.base, 1));
+  st.minZoom = num(ds.min, 5);
+  st.maxZoom = num(ds.max, 400);
+  st.vw = num(ds.vw, 0);
+  st.vh = num(ds.vh, 0);
+  st.imgW = Math.max(1, num(ds.w, 1));
+  st.viewTx = num(ds.tx, 0);
+  st.viewTy = num(ds.ty, 0);
+  st.ready = true;
+}
+
+// 图片比视口小时居中, 否则不允许露出空白
+function clampAxis(t, size, viewport) {
+  if (size <= viewport) {
+    return (viewport - size) / 2;
+  }
+  var lo = viewport - size;
+  if (t < lo) return lo;
+  if (t > 0) return 0;
+  return t;
+}
+
+function wrapOf(o) {
+  return o.selectComponent("#svgWrap");
+}
+
+function preview(o, k) {
+  var wrap = wrapOf(o);
+  if (!wrap) return;
+  wrap.setStyle({
+    transform: "translate(" + st.viewTx + "px," + st.viewTy + "px) scale(" + k + ")"
+  });
+}
+
+function shift(o) {
+  var wrap = wrapOf(o);
+  if (!wrap) return;
+  wrap.setStyle({
+    transform: "translate(" + st.viewTx + "px," + st.viewTy + "px)"
+  });
+}
+
+function apply(o) {
+  var wrap = wrapOf(o);
+  if (!wrap) return;
+  wrap.setStyle({
+    width: st.imgW + "px",
+    height: st.imgW + "px",
+    transform: "translate(" + st.viewTx + "px," + st.viewTy + "px)"
+  });
+}
+
+function push(o) {
+  st.dirty = false;
+  o.callMethod("onGestureCommit", {
+    zoom: st.imgW / st.basePx,
+    imgW: st.imgW,
+    imgH: st.imgW,
+    tx: st.viewTx,
+    ty: st.viewTy
+  });
+}
+
+function zoomAt(o, fx, fy, zNew) {
+  if (zNew < st.minZoom) zNew = st.minZoom;
+  if (zNew > st.maxZoom) zNew = st.maxZoom;
+  var zOld = st.imgW / st.basePx;
+  var k = zNew / zOld;
+  var size = st.imgW * k;
+  st.imgW = size;
+  st.viewTx = clampAxis(fx - k * (fx - st.viewTx), size, st.vw);
+  st.viewTy = clampAxis(fy - k * (fy - st.viewTy), size, st.vh);
+  apply(o);
+  push(o);
+}
+
+function finishReset(o) {
+  if (!st.transitioning) return;
+  if (st.resetTimer) {
+    clearTimeout(st.resetTimer);
+    st.resetTimer = null;
+  }
+  st.transitioning = false;
+  st.resetOwner = null;
+  st.imgW = st.resetSize;
+  st.viewTx = st.resetTx;
+  st.viewTy = st.resetTy;
+  var wrap = wrapOf(o);
+  if (wrap) {
+    wrap.setStyle({
+      transition: "none",
+      width: st.imgW + "px",
+      height: st.imgW + "px",
+      transform: "translate(" + st.viewTx + "px," + st.viewTy + "px)"
+    });
+  }
+  push(o);
+}
+
+function resetView(evt, o) {
+  var ds = (evt && evt.currentTarget && evt.currentTarget.dataset) || {};
+  var size = num(ds.dw, 0);
+  var tx = num(ds.dtx, 0);
+  var ty = num(ds.dty, 0);
+  if (!(size > 0)) return false;
+
+  o.callMethod("onResetTap");
+
+  if (!st.ready) return false;
+
+  if (st.transitioning) finishReset(o);
+
+  var k = size / st.imgW;
+  if (Math.abs(k - 1) < 0.0005 &&
+    Math.abs(tx - st.viewTx) < 0.5 &&
+    Math.abs(ty - st.viewTy) < 0.5) {
+    return false;
+  }
+
+  st.transitioning = true;
+  st.resetSize = size;
+  st.resetTx = tx;
+  st.resetTy = ty;
+  st.resetOwner = o;
+
+  var wrap = wrapOf(o);
+  if (wrap) {
+    wrap.setStyle({
+      transition: "transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1)",
+      transform: "translate(" + tx + "px," + ty + "px) scale(" + k + ")"
+    });
+  }
+
+  if (typeof setTimeout !== "function") {
+    finishReset(o);
+    return false;
+  }
+  st.resetTimer = setTimeout(function () {
+    st.resetTimer = null;
+    if (st.transitioning && st.resetOwner) {
+      finishReset(st.resetOwner);
+    }
+  }, 280);
+  return false;
+}
+
+function beginPinch(touches) {
+  var dx = touches[0].clientX - touches[1].clientX;
+  var dy = touches[0].clientY - touches[1].clientY;
+  var dist = Math.sqrt(dx * dx + dy * dy);
+  st.startDist = dist > 0 ? dist : 1;
+  st.startFocalX = (touches[0].clientX + touches[1].clientX) / 2;
+  st.startFocalY = (touches[0].clientY + touches[1].clientY) / 2;
+  st.startSize = st.imgW;
+  st.startT0 = st.viewTx;
+  st.startT1 = st.viewTy;
+  st.startZoom = st.imgW / st.basePx;
+  st.lastTapTime = 0;
+  st.mode = 2;
+}
+
+function touchstart(evt, o) {
+  var ds = evt.currentTarget.dataset;
+  if (!st.ready || num(ds.epoch, -1) !== st.epoch) {
+    sync(ds);
+  }
+  // 重置动画中点击时先落定目标视野
+  if (st.transitioning) finishReset(o);
+
+  var touches = evt.touches || [];
+  if (touches.length >= 2) {
+    // 缩放中加手指时保持原基准, 避免预览倍数被套用两次
+    if (st.mode !== 2) {
+      beginPinch(touches);
+    }
+    st.moved = true;
+    return false;
+  }
+  if (touches.length === 1) {
+    st.mode = 1;
+    st.startX = touches[0].clientX;
+    st.startY = touches[0].clientY;
+    st.lastX = st.startX;
+    st.lastY = st.startY;
+    st.moved = false;
+  }
+  return false;
+}
+
+function touchmove(evt, o) {
+  var touches = evt.touches || [];
+
+  if (touches.length >= 2) {
+    if (st.mode !== 2) beginPinch(touches);
+
+    var dx = touches[0].clientX - touches[1].clientX;
+    var dy = touches[0].clientY - touches[1].clientY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist <= 0) return false;
+
+    var zNew = st.startZoom * dist / st.startDist;
+    if (zNew < st.minZoom) zNew = st.minZoom;
+    if (zNew > st.maxZoom) zNew = st.maxZoom;
+    var k = zNew / st.startZoom;
+    var size = st.startSize * k;
+    var fx = (touches[0].clientX + touches[1].clientX) / 2;
+    var fy = (touches[0].clientY + touches[1].clientY) / 2;
+
+    st.imgW = size;
+    st.viewTx = clampAxis(fx - k * (st.startFocalX - st.startT0), size, st.vw);
+    st.viewTy = clampAxis(fy - k * (st.startFocalY - st.startT1), size, st.vh);
+    st.moved = true;
+    preview(o, k);
+    return false;
+  }
+
+  if (touches.length === 1 && st.mode === 1) {
+    var x = touches[0].clientX;
+    var y = touches[0].clientY;
+    st.viewTx = clampAxis(st.viewTx + (x - st.lastX), st.imgW, st.vw);
+    st.viewTy = clampAxis(st.viewTy + (y - st.lastY), st.imgW, st.vh);
+    st.lastX = x;
+    st.lastY = y;
+    if (Math.abs(x - st.startX) > 6 || Math.abs(y - st.startY) > 6) {
+      st.moved = true;
+    }
+    shift(o);
+  }
+  return false;
+}
+
+function touchend(evt, o) {
+  var touches = evt.touches || [];
+
+  if (st.mode === 2) {
+    apply(o);
+    if (touches.length === 1) {
+      st.dirty = true;
+      st.mode = 1;
+      st.lastX = touches[0].clientX;
+      st.lastY = touches[0].clientY;
+      st.startX = st.lastX;
+      st.startY = st.lastY;
+      st.moved = true;
+      return false;
+    }
+    st.mode = 0;
+    st.moved = true;
+    push(o);
+    return false;
+  }
+
+  if (st.mode === 1) {
+    if (!st.moved) {
+      var now = evt.timeStamp || 0;
+      if (now > 0 && st.lastTapTime > 0 && now - st.lastTapTime < 320 &&
+        Math.abs(st.startX - st.lastTapX) < 40 &&
+        Math.abs(st.startY - st.lastTapY) < 40) {
+        st.lastTapTime = 0;
+        st.mode = 0;
+        zoomAt(o, st.startX, st.startY, (st.imgW / st.basePx) * 2);
+        return false;
+      }
+      st.lastTapTime = now;
+      st.lastTapX = st.startX;
+      st.lastTapY = st.startY;
+    } else {
+      st.lastTapTime = 0;
+      push(o);
+    }
+    st.mode = 0;
+    if (st.dirty) push(o);
+  }
+  return false;
+}
+
+module.exports = {
+  touchstart: touchstart,
+  touchmove: touchmove,
+  touchend: touchend,
+  touchcancel: touchend,
+  resetView: resetView
+};

@@ -1,0 +1,130 @@
+<!-- pages/proj853/v3/index.wxml -->
+
+<wxs src="./gesture.wxs" module="g"></wxs>
+
+<view class="viewport" data-epoch="{{epoch}}" data-w="{{imgW}}" data-tx="{{viewTx}}" data-ty="{{viewTy}}" data-base="{{basePx}}" data-min="{{minZoom}}" data-max="{{maxZoom}}" data-vw="{{winW}}" data-vh="{{winH}}" bindtouchstart="{{g.touchstart}}" bindtouchmove="{{g.touchmove}}" bindtouchend="{{g.touchend}}" bindtouchcancel="{{g.touchcancel}}">
+  <view class="svgWrap" id="svgWrap" style="width: {{imgW}}px; height: {{imgH}}px; transform: translate({{viewTx}}px, {{viewTy}}px);">
+    <image class="svgMain" wx:if="{{svgUri}}" src="{{svgUri}}" mode="scaleToFill" bind:load="onImgLoad" bind:error="onImgError"></image>
+  </view>
+</view>
+
+<view class="infoArea" style="top: {{infoPos+10}}px;">
+  <view wx:if="{{!isDev}}">
+    <view class="infoLine">MTR{{prodInfo.ver}}.svg</view>
+    <view class="infoLine">{{prodInfo.date}}</view>
+  </view>
+  <view wx:else>
+    <view class="infoLine red bold">[ 开发版 ] dev-{{devInfo.shaShort}}</view>
+    <view class="infoLine">{{devInfo.date}}</view>
+    <view class="infoLine">仅供预览，不代表最终效果</view>
+  </view>
+</view>
+
+<view class="navBack" style="top: {{navbackPos}}px;" bindtap="navBackHandler">
+  <image id="navBackImg" src="{{navBackIcon}}" mode="aspectFit"></image>
+</view>
+
+<view class="dock">
+  <view class="dockItem" hover-class="dockItemHover" hover-stay-time="80" data-dw="{{defaultW}}" data-dtx="{{defaultTx}}" data-dty="{{defaultTy}}" bindtap="{{g.resetView}}">
+    <image class="dockIcon" src="{{dockIcons[0]}}" mode="aspectFit"></image>
+    <view class="dockLabel">重置缩放</view>
+  </view>
+  <view class="dockItem dockLine {{menuCurr==1?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="1" bindtap="openMenu">
+    <image class="dockIcon" src="{{dockIcons[1]}}" mode="aspectFit"></image>
+    <view class="dockLabel">版本切换</view>
+  </view>
+  <view class="dockItem dockLine {{menuCurr==2?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="2" bindtap="openMenu">
+    <image class="dockIcon" src="{{dockIcons[2]}}" mode="aspectFit"></image>
+    <view class="dockLabel">文件下载</view>
+  </view>
+  <view class="dockItem dockLine {{menuCurr==3?'dockItemOn':''}}" hover-class="dockItemHover" hover-stay-time="80" data-idx="3" bindtap="openMenu">
+    <image class="dockIcon" src="{{dockIcons[3]}}" mode="aspectFit"></image>
+    <view class="dockLabel">项目说明</view>
+  </view>
+</view>
+
+<view class="modalWrap" wx:if="{{menuCurr!=0}}" bindtap="closeMenu">
+  <view class="panel" catch:tap="noop">
+    <view class="panelBar">
+      <view class="panelTitle">{{menuCurr==1?'版本切换':(menuCurr==2?'文件下载':'项目说明')}}</view>
+      <view class="panelClose" bindtap="closeMenu"></view>
+    </view>
+
+    <view class="panelBody" wx:if="{{menuCurr==1}}">
+      <view class="verRow {{isDev?'':'verOn'}}" hover-class="verHover" bindtap="switch2Prod">
+        <view class="verTop">
+          <view class="verName">正式版</view>
+          <view class="verTag" wx:if="{{!isDev}}">当前</view>
+        </view>
+        <view class="verNo">MTR{{prodInfo.ver}}</view>
+        <view class="verDesc">公开发布的成品版本，按周期持续稳定更新。</view>
+      </view>
+      <view class="verRow {{isDev?'verOn':''}}" hover-class="verHover" bindtap="switch2Dev">
+        <view class="verTop">
+          <view class="verName">开发版</view>
+          <view class="verTag" wx:if="{{isDev}}">当前</view>
+        </view>
+        <view class="verNo">dev-{{devInfo.shaShort}}</view>
+        <view class="verDesc">正在绘制的半成品，内容与样式可能与正式版存在较大差异。</view>
+      </view>
+      <view class="panelNote"></view>
+    </view>
+
+    <view class="panelBody" wx:if="{{menuCurr==2}}">
+      <view class="dlBox">
+        <view class="dlRow">
+          <text class="dlKey">版本</text>
+          <text class="dlVal">{{isDev?'开发版 dev-'+devInfo.shaShort:'正式版 MTR'+prodInfo.ver}}</text>
+        </view>
+        <view class="dlRow">
+          <text class="dlKey">日期</text>
+          <text class="dlVal">{{isDev?devInfo.date:prodInfo.date}}</text>
+        </view>
+        <view class="dlRow">
+          <text class="dlKey">格式</text>
+          <text class="dlVal">application/pdf</text>
+        </view>
+      </view>
+      <view class="dlNote">下载完成后会调起微信的文件分享，可直接发送给好友，或保存到文件传输助手。</view>
+      <view class="btnPrimary {{downloadState=='busy'?'btnMuted':''}}" bindtap="downloadPdf">{{downloadState=='busy'?'正在下载...':(allowDownload?'下载 PDF':'配置加载中')}}</view>
+      <view class="linkBtn" bindtap="copyRepo">也可在项目主页获取历史版本</view>
+    </view>
+
+    <scroll-view class="panelScroll" scroll-y wx:if="{{menuCurr==3}}">
+      <view class="aboutTitle">北京市轨道交通线路配置图</view>
+      <view class="aboutSub">MTR{{prodInfo.ver}}{{prodInfo.date?' · '+prodInfo.date:''}}</view>
+      <view class="aboutSub">制图 SierraQin 及其他贡献者</view>
+      <view class="aboutPoints">
+        <view class="aboutPoint" wx:for="{{aboutPoints}}" wx:key="*this">{{index+1}}. {{item}}</view>
+      </view>
+      <view class="aboutRule"></view>
+      <view class="repoRow" hover-class="repoHover" bindtap="copyRepo">
+        <view class="repoMain">
+          <view class="repoLabel">项目主页</view>
+          <view class="repoUrl">{{repoText}}</view>
+        </view>
+        <view class="repoCopy">复制</view>
+      </view>
+      <view class="licenseBox">
+        <image class="ccLogo" src="{{cc0Logo}}" mode="aspectFit"></image>
+        <view class="licenseText">本图采用 CC0 1.0 通用协议发布</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<view class="loadingMask" wx:if="{{loading}}">
+  <view class="loadingDots">
+    <view class="dot dot1"></view>
+    <view class="dot dot2"></view>
+    <view class="dot dot3"></view>
+  </view>
+  <view class="loadingText">{{loadingText}}</view>
+</view>
+
+<view class="loadingMask" wx:if="{{failed}}">
+  <view class="failTitle">配线图加载失败</view>
+  <view class="failSub">请检查网络后重试</view>
+  <view class="btnPrimary maskBtn" bindtap="retry">重新加载</view>
+  <view class="maskAlt" wx:if="{{isDev}}" bindtap="switch2Prod">切回正式版</view>
+</view>

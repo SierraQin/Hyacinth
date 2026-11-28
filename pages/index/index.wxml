@@ -2,7 +2,7 @@
 
 <view class="main">
   <view class="block">
-    <t-navbar title="列车运行前方"></t-navbar>
+    <t-navbar title="列车运行前方" placeholder="{{true}}"></t-navbar>
   </view>
 
   <view class="cardList">
