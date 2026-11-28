@@ -8,8 +8,8 @@ const app = getApp();
 
 const urlList = {
   config: "https://static.qinxr.cn/proj853/config.json",
-  svgProd: "https://static.qinxr.cn/proj853/prod.svg",
-  svgDev: "https://mtr.qinxr.cn/src/MTR2.svg",
+  svgProd: "https://static.qinxr.cn/proj853/prod.mp.svg",
+  svgProd: "https://static.qinxr.cn/proj853/dev.mp.svg",
   staticFiles: "https://static.qinxr.cn/proj853/",
   artifacts: "https://mtr.qinxr.cn/build/"
 };
