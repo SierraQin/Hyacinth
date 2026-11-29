@@ -125,8 +125,8 @@
           </view>
           <view class="x-block-block">
             <view wx:for="{{tab3_data.iSta}}">
-              <t-cell wx:if="{{item.status==0}}" title="{{item.name}}" hover />
-              <t-cell wx:else="" title="{{item.name}}" hover>
+              <t-cell wx:if="{{item.status==0}}" title="{{item.name}}" hover bind:click="navToLineStation" data-line="{{tab3_t3Path[1]}}" data-name="{{item.name}}" />
+              <t-cell wx:else="" title="{{item.name}}" hover bind:click="navToLineStation" data-line="{{tab3_t3Path[1]}}" data-name="{{item.name}}">
                 <t-badge size="large" count="本站停运" slot="note" />
               </t-cell>
             </view>
@@ -143,8 +143,8 @@
           </view>
           <view class="x-block-block">
             <view wx:for="{{tab3_data.eSta}}">
-              <t-cell wx:if="{{item.status==0}}" title="{{item.name}}" hover note="{{item.line.name}}" style="--td-cell-note-color:{{item.line.hex}};" />
-              <t-cell wx:else="" title="{{item.name}}" hover note="{{item.line.name}}">
+              <t-cell wx:if="{{item.status==0}}" title="{{item.name}}" hover note="{{item.line.name}}" style="--td-cell-note-color:{{item.line.hex}};" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}" />
+              <t-cell wx:else="" title="{{item.name}}" hover note="{{item.line.name}}" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}">
                 <t-badge count="本站停运" slot="note" />
               </t-cell>
             </view>

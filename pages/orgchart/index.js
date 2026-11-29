@@ -259,13 +259,18 @@ Page({
   setScrollOffset() {
     const that = this;
 
-    wx.createSelectorQuery().selectAll(".tab0-anchor").boundingClientRect((res) => {
-      let o = parseInt(res[0].top);
-      let tab0_offsetList = res.map((r) => r.top - o);
+    const sq = wx.createSelectorQuery();
+    sq.selectAll(".tab0-anchor").boundingClientRect();
+    sq.select(".cell-sta").boundingClientRect();
+    sq.exec((res) => {
+      let o = parseInt(res[0][0].top);
+      let tab0_offsetList = res[0].map((r) => r.top - o);
+      that.tab0StaOffset = res[1].top - o;
+
       that.setData({
         tab0_offsetList
       });
-    }).exec();
+    });
 
     wx.createSelectorQuery().select("#tab0-title").boundingClientRect((res) => {
       let tab0_titleOffset = res.height + app.globalData.systemInfo.screenWidth * 0.06;
@@ -380,6 +385,41 @@ Page({
         tabCurr: 1
       });
     }
+  },
+
+  // 与点击左侧线路名称一致，目标车站贴顶
+  navToLineStation(evt) {
+    let data = evt.currentTarget.dataset;
+
+    let lineIdx = this.data.lineList.indexOf(data.line);
+    let staIdx = this.data.lineDic[data.line].sta.findIndex((v) => v[0] == data.name);
+    if (staIdx < 0) {
+      return;
+    }
+
+    let staOffset = this.tab0StaOffset || 0;
+    let lineTop = this.data.tab0_titleOffset + (this.data.tab0_offsetList[lineIdx] || 0);
+    let scrollTop = lineTop + staOffset + staIdx * this.data.rowHeight;
+
+    let lastIdx = this.data.lineList.length - 1;
+    let lastCount = this.data.lineDic[this.data.lineList[lastIdx]].sta.length;
+    let p = app.globalData.systemInfo.screenWidth / 750;
+    let contentHeight = this.data.tab0_titleOffset + (this.data.tab0_offsetList[lastIdx] || 0) + staOffset + lastCount * this.data.rowHeight + 48 * p;
+    if (staOffset && this.data.tabBlockHeight && contentHeight > this.data.tabBlockHeight) {
+      scrollTop = Math.min(scrollTop, contentHeight - this.data.tabBlockHeight);
+    }
+    scrollTop = Math.max(0, scrollTop);
+
+    // 先写 +1px，回调再写精确值以触发滚动
+    this.setData({
+      tabCurr: 0,
+      tab0_sideBarCurr: lineIdx,
+      tab0_scrollTop: scrollTop + 1
+    }, () => {
+      this.setData({
+        tab0_scrollTop: scrollTop
+      });
+    });
   },
 
   onTab0SideBarChange(evt) {
