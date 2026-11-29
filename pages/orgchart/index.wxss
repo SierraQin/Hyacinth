@@ -1,14 +1,20 @@
 /* pages/orgchart/index.wxss */
 
-.t-side-bar {
-  --td-side-bar-width: 220rpx;
+.bold {
+  font-weight: bold;
 }
 
-.t-side-bar-item {
-  --td-side-bar-font-size: 24rpx;
-  --td-side-bar-item-line-height: 32rpx;
+.t-side-bar {
+  --td-side-bar-width: 230rpx;
+}
+
+.t-side-bar .t-side-bar-item {
   --td-side-bar-item-height: 72rpx;
   --td-side-bar-border-radius: 0;
+  padding: 32rpx 22rpx;
+  font-size: 28rpx;
+  justify-content: center;
+  text-align: center;
 }
 
 .t-side-bar-item__line {
@@ -32,7 +38,7 @@
   position: fixed;
   max-width: 500rpx;
   top: 0%;
-  left: 220rpx;
+  left: 230rpx;
   padding: 0 17rpx 0 23rpx;
 }
 

@@ -17,6 +17,7 @@ var lineToTier2 = {};
 Page({
   data: {
     rpx2px: app.globalData.rpx2px,
+    isProd: app.globalData.env === "prod",
 
     tabBlockHeight: 200,
     rowHeight: 200,
@@ -71,7 +72,7 @@ Page({
       preventScrollThrough: true,
     });
 
-    var jsonUrl=app.globalData.env === "prod"?"https://static.qinxr.cn/Hyacinth/orgchart.json":"https://static.qinxr.cn/Hyacinth-ft/orgchart.json";
+    var jsonUrl = this.isProd ? "https://static.qinxr.cn/Hyacinth/orgchart.json" : "https://static.qinxr.cn/Hyacinth-ft/orgchart.json";
 
     wx.request({
       url: jsonUrl,

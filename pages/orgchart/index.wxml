@@ -82,8 +82,9 @@
           <view class="x-block-block"></view>
           <t-cell title="数据来源" hover note="{{tab2_author}}" />
           <t-cell title="授权协议" hover note="CC BY-SA 4.0" />
-          <t-cell title="数据版本" hover note="{{tab2_ver}}" />
+          <t-cell title="数据版本" hover note="{{tab2_ver}}{{isProd?null:'-ft'}}" />
           <t-cell title="上传时间" hover note="{{tab2_time}}" />
+          <t-cell wx:if="{{!isProd}}" title="体验版/开发版小程序数据仅供测试使用" hover note="" />
         </view>
 
         <view class="x-block">
@@ -143,8 +144,8 @@
           </view>
           <view class="x-block-block">
             <view wx:for="{{tab3_data.eSta}}">
-              <t-cell wx:if="{{item.status==0}}" title="{{item.name}}" hover note="{{item.line.name}}" style="--td-cell-note-color:{{item.line.hex}};" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}" />
-              <t-cell wx:else="" title="{{item.name}}" hover note="{{item.line.name}}" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}">
+              <t-cell wx:if="{{item.status==0}}" class="bold" title="{{item.name}}" hover note="{{item.line.name}}" style="--td-cell-note-color:{{item.line.hex}};" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}" />
+              <t-cell wx:else="" class="bold" title="{{item.name}}" hover note="{{item.line.name}}" bind:click="navToLineStation" data-line="{{item.line.key}}" data-name="{{item.name}}">
                 <t-badge count="本站停运" slot="note" />
               </t-cell>
             </view>
