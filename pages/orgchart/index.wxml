@@ -3,7 +3,7 @@
 <view class="main_fixed">
   <t-navbar title="站区查询" delta="0" left-arrow bind:go-back="navBackHandler" placeholder="{{true}}"></t-navbar>
 
-  <t-tabs defaultValue="{{tabCurr}}" bind:change="onTabsChange">
+  <t-tabs value="{{tabCurr==3?1:tabCurr}}" bind:change="onTabsChange" bind:click="onTabsClick">
     <t-tab-panel wx:for="{{tabList}}" label="{{item}}" value="{{index}}" />
   </t-tabs>
 

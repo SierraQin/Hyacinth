@@ -71,8 +71,10 @@ Page({
       preventScrollThrough: true,
     });
 
+    var jsonUrl=app.globalData.env === "prod"?"https://static.qinxr.cn/Hyacinth/orgchart.json":"https://static.qinxr.cn/Hyacinth-ft/orgchart.json";
+
     wx.request({
-      url: "https://static.qinxr.cn/Hyacinth/orgchart.json",
+      url: jsonUrl,
       timeout: 15000,
       dataType: "json",
       success: (res) => {
@@ -369,6 +371,15 @@ Page({
         tab0_scrollTop: prevScrollTopForNavBack
       });
     });
+  },
+
+  // 详情页无对应标签，顶部固定显示机构；再点机构回到列表
+  onTabsClick(evt) {
+    if (this.data.tabCurr == 3 && evt.detail.value == 1) {
+      this.setData({
+        tabCurr: 1
+      });
+    }
   },
 
   onTab0SideBarChange(evt) {
