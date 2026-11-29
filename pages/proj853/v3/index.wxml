@@ -93,7 +93,7 @@
     <scroll-view class="panelScroll" scroll-y wx:if="{{menuCurr==3}}">
       <view class="aboutTitle">北京市轨道交通线路配置图</view>
       <view class="aboutSub">MTR{{prodInfo.ver}}{{prodInfo.date?' · '+prodInfo.date:''}}</view>
-      <view class="aboutSub">制图 SierraQin 及其他贡献者</view>
+      <view class="aboutSub">作者 SierraQin</view>
       <view class="aboutPoints">
         <view class="aboutPoint" wx:for="{{aboutPoints}}" wx:key="*this">{{index+1}}. {{item}}</view>
       </view>

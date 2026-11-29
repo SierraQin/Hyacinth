@@ -73,7 +73,7 @@ Page({
 
     svgUri: "",
     loading: true,
-    loadingText: "正在加载配线图...",
+    loadingText: "正在加载SVG资源...",
     failed: false,
     isDev: false,
 
@@ -250,7 +250,7 @@ Page({
     this.setData({
       failed: false,
       loading: true,
-      loadingText: "正在加载配线图...",
+      loadingText: "正在加载SVG资源...",
       svgUri: ""
     });
     this.armLoadFallback();
@@ -328,7 +328,7 @@ Page({
       menuCurr: 0,
       failed: false,
       loading: true,
-      loadingText: dev ? "正在加载开发版配线图..." : "正在加载正式版配线图...",
+      loadingText: dev ? "正在切换至开发版SVG资源..." : "正在切换至正式版SVG资源...",
       svgUri: this.baseUri
     });
     this.armLoadFallback();
